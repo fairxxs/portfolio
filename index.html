@@ -1,794 +1,224 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Гаухар Асыржанова - Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --rose: #C2185B;
-    --rose-light: #E91E8C;
-    --rose-pale: #fce4ec;
-    --cream: #FFF8F5;
-    --dark: #0D0D0D;
-    --dark2: #1a1a1a;
-    --mid: #888;
-    --border: rgba(194,24,91,0.2);
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--dark);
-    color: #f0e8e4;
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 300;
-    overflow-x: hidden;
-  }
-
-  /* ── NOISE OVERLAY ── */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 1000;
-    opacity: 0.4;
-  }
-
-  /* ── HERO ── */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 4rem 2rem;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero::before {
-    content: '';
-    position: absolute;
-    width: 600px; height: 600px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(194,24,91,0.18) 0%, transparent 70%);
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    animation: pulse 6s ease-in-out infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
-    50% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
-  }
-
-  .hero-tag {
-    font-size: 0.7rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--rose);
-    margin-bottom: 1.5rem;
-    opacity: 0;
-    animation: fadeUp 0.8s ease forwards 0.2s;
-  }
-
-  .hero-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(3.5rem, 10vw, 8rem);
-    font-weight: 300;
-    line-height: 0.95;
-    letter-spacing: -0.02em;
-    color: #f5e6e0;
-    opacity: 0;
-    animation: fadeUp 0.8s ease forwards 0.4s;
-  }
-
-  .hero-name em {
-    font-style: italic;
-    color: var(--rose);
-  }
-
-  .hero-sub {
-    margin-top: 1.8rem;
-    font-size: 0.85rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--mid);
-    opacity: 0;
-    animation: fadeUp 0.8s ease forwards 0.6s;
-  }
-
-  .hero-divider {
-    width: 1px;
-    height: 60px;
-    background: linear-gradient(to bottom, var(--rose), transparent);
-    margin: 2.5rem auto 0;
-    opacity: 0;
-    animation: fadeUp 0.8s ease forwards 0.8s;
-  }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* ── ABOUT ── */
-  .about {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 6rem 2rem;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: start;
-  }
-
-  .about-label {
-    font-size: 0.65rem;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--rose);
-    margin-bottom: 1.2rem;
-  }
-
-  .about-text {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.35rem;
-    line-height: 1.7;
-    color: #e8d8d2;
-    font-weight: 300;
-  }
-
-  .about-text em { font-style: italic; color: #f5e6e0; }
-
-  .stats {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-    padding-top: 1.5rem;
-  }
-
-  .stat {
-    border-left: 1px solid var(--border);
-    padding-left: 1.5rem;
-  }
-
-  .stat-num {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 2.8rem;
-    font-weight: 300;
-    color: var(--rose);
-    line-height: 1;
-  }
-
-  .stat-label {
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    color: var(--mid);
-    margin-top: 0.3rem;
-    text-transform: uppercase;
-  }
-
-  /* ── TOOLS ── */
-  .tools-row {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    padding: 0 2rem 5rem;
-  }
-
-  .tool-chip {
-    padding: 0.4rem 1rem;
-    border: 1px solid var(--border);
-    border-radius: 2rem;
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    color: #c0a09a;
-    background: rgba(194,24,91,0.04);
-    transition: all 0.3s;
-  }
-
-  .tool-chip:hover {
-    border-color: var(--rose);
-    color: var(--rose);
-    background: rgba(194,24,91,0.08);
-  }
-
-  /* ── SECTION HEADER ── */
-  .section-header {
-    text-align: center;
-    padding: 3rem 2rem 3rem;
-  }
-
-  .section-num {
-    font-size: 0.65rem;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--rose);
-    opacity: 0.7;
-    display: block;
-    margin-bottom: 0.6rem;
-  }
-
-  .section-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    font-weight: 300;
-    color: #f5e6e0;
-    letter-spacing: -0.01em;
-  }
-
-  /* ── WORK CARDS ── */
-  .works {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 0 2rem 6rem;
-    display: flex;
-    flex-direction: column;
-    gap: 5rem;
-  }
-
-  .work-card {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-    align-items: start;
-    opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-
-  .work-card.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .work-card.reverse { direction: rtl; }
-  .work-card.reverse > * { direction: ltr; }
-
-  .video-wrap {
-    position: relative;
-    border-radius: 8px;
-    overflow: hidden;
-    background: #111;
-    aspect-ratio: 16/9;
-    border: 1px solid rgba(255,255,255,0.05);
-  }
-
-  .video-wrap iframe,
-  .video-wrap video {
-    width: 100%;
-    height: 100%;
-    display: block;
-    border: none;
-  }
-
-  .video-wrap video {
-    object-fit: cover;
-  }
-
-  .video-overlay {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(0,0,0,0.35);
-    cursor: pointer;
-    transition: background 0.3s;
-  }
-
-  .video-overlay:hover { background: rgba(0,0,0,0.15); }
-
-  .play-btn {
-    width: 56px; height: 56px;
-    border-radius: 50%;
-    background: var(--rose);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.2s, opacity 0.2s;
-  }
-
-  .play-btn svg { width: 20px; height: 20px; fill: white; margin-left: 3px; }
-  .video-overlay:hover .play-btn { transform: scale(1.1); }
-
-  .work-info {
-    padding-top: 0.5rem;
-  }
-
-  .work-num {
-    font-size: 0.6rem;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--rose);
-    opacity: 0.6;
-    margin-bottom: 0.8rem;
-  }
-
-  .work-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.7rem;
-    font-weight: 400;
-    color: #f5e6e0;
-    line-height: 1.2;
-    margin-bottom: 1rem;
-  }
-
-  .work-desc {
-    font-size: 0.85rem;
-    line-height: 1.8;
-    color: #9a8a84;
-    margin-bottom: 1.4rem;
-  }
-
-  .work-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-bottom: 1.2rem;
-  }
-
-  .tag {
-    padding: 0.25rem 0.7rem;
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    border: 1px solid var(--border);
-    border-radius: 2rem;
-    color: var(--rose);
-  }
-
-  .work-result {
-    font-size: 0.8rem;
-    color: #c0a09a;
-    padding: 0.8rem 1rem;
-    border-left: 2px solid var(--rose);
-    background: rgba(194,24,91,0.05);
-    border-radius: 0 4px 4px 0;
-    line-height: 1.6;
-  }
-
-  .work-result strong { color: var(--rose); }
-
-  .work-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    margin-top: 1rem;
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--rose);
-    text-decoration: none;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 2px;
-    transition: border-color 0.2s;
-  }
-
-  .work-link:hover { border-color: var(--rose); }
-
-  /* ── SHORT VIDEOS (vertical) ── */
-  .shorts-grid {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 0 2rem 6rem;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-  }
-
-  .short-card {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-  }
-
-  .short-card.visible { opacity: 1; transform: translateY(0); }
-
-  .short-video-wrap { position:relative;
-    aspect-ratio: 9/16;
-    border-radius: 8px;
-    overflow: hidden;
-    background: #111;
-    border: 1px solid rgba(255,255,255,0.05);
-    position: relative;
-  }
-
-  .short-video-wrap video {
-    width: 100%; height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .short-info {
-    padding: 0.9rem 0.2rem 0;
-  }
-
-  .short-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1rem;
-    color: #e8d8d2;
-    margin-bottom: 0.3rem;
-  }
-
-  .short-desc {
-    font-size: 0.75rem;
-    color: var(--mid);
-    line-height: 1.6;
-  }
-
-  /* ── DIVIDER LINE ── */
-  .line-divider {
-    width: 100%;
-    max-width: 900px;
-    margin: 0 auto;
-    height: 1px;
-    background: linear-gradient(to right, transparent, var(--border), transparent);
-    margin-bottom: 5rem;
-  }
-
-  /* ── CONTACT ── */
-  .contact {
-    text-align: center;
-    padding: 5rem 2rem 6rem;
-    position: relative;
-  }
-
-  .contact::before {
-    content: '';
-    position: absolute;
-    width: 400px; height: 400px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(194,24,91,0.12) 0%, transparent 70%);
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-  }
-
-  .contact-label {
-    font-size: 0.65rem;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--rose);
-    margin-bottom: 1.5rem;
-    opacity: 0.7;
-  }
-
-  .contact-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(2.5rem, 6vw, 5rem);
-    font-weight: 300;
-    color: #f5e6e0;
-    margin-bottom: 2rem;
-  }
-
-  .contact-title em { font-style: italic; color: var(--rose); }
-
-  .contact-links {
-    display: flex;
-    justify-content: center;
-    gap: 2.5rem;
-    flex-wrap: wrap;
-  }
-
-  .contact-link {
-    font-size: 0.8rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #9a8a84;
-    text-decoration: none;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 3px;
-    transition: color 0.2s, border-color 0.2s;
-  }
-
-  .contact-link:hover { color: var(--rose); border-color: var(--rose); }
-
-  /* ── RESPONSIVE ── */
-  /* ── MOBILE ── */
-  @media (max-width: 768px) {
-    .hero { padding: 3rem 1.2rem; min-height: 100svh; }
-    .hero-name { font-size: clamp(2.8rem, 14vw, 5rem); }
-    .hero-sub { font-size: 0.72rem; letter-spacing: 0.06em; }
-
-    .about {
-      grid-template-columns: 1fr;
-      gap: 2rem;
-      padding: 3rem 1.2rem;
-    }
-    .about-text { font-size: 1.1rem; }
-    .stats { flex-direction: row; flex-wrap: wrap; gap: 1.2rem; padding-top: 0; }
-    .stat { flex: 1 1 140px; }
-    .stat-num { font-size: 2rem; }
-
-    .tools-row { padding: 0 1.2rem 3rem; gap: 0.5rem; }
-
-    .section-header { padding: 2rem 1.2rem 2rem; }
-    .section-title { font-size: clamp(1.6rem, 7vw, 2.5rem); }
-
-    .works { padding: 0 1.2rem 4rem; gap: 3.5rem; }
-    .work-card,
-    .work-card.reverse { grid-template-columns: 1fr; direction: ltr; }
-    .work-card .video-wrap { aspect-ratio: 16/9; }
-    .work-card[data-reveal]:first-child .video-wrap,
-    .video-wrap[style*="9/16"] {
-      aspect-ratio: 9/16;
-      max-width: 220px;
-      margin: 0 auto;
-    }
-    .work-title { font-size: 1.35rem; }
-    .work-desc { font-size: 0.82rem; }
-
-    .shorts-grid {
-      grid-template-columns: 1fr 1fr;
-      padding: 0 1.2rem 4rem;
-      gap: 1rem;
-    }
-    .short-title { font-size: 0.9rem; }
-
-    .contact { padding: 3.5rem 1.2rem 4rem; }
-    .contact-title { font-size: clamp(2rem, 9vw, 3.5rem); }
-    .contact-links { gap: 1.2rem; }
-  }
-
-  @media (max-width: 480px) {
-    .hero-name { font-size: clamp(2.4rem, 16vw, 3.5rem); }
-    .shorts-grid { grid-template-columns: 1fr; }
-    .stat { flex: 1 1 120px; }
-    .work-card .video-wrap[style*="9/16"] { max-width: 180px; }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="meta.title">Gaukhar Asyrzhanova: Video Editor &amp; Creative</title>
+  <meta name="description" data-i18n-attr="content:meta.desc" content="Your video. My edit. Video editing for stories worth watching: vlogs, Reels, SMM content, application videos and short films by Gaukhar Asyrzhanova, Astana.">
+  <meta name="theme-color" content="#351422">
+  <meta property="og:title" content="Gaukhar Asyrzhanova: Video Editor &amp; Creative">
+  <meta property="og:description" content="Your video. My edit. Video editing for stories worth watching.">
+  <meta property="og:image" content="https://fairxxs.github.io/portfolio/media/stills/paris-girls-trip-intro_19-5.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23351422'/%3E%3Ctext x='32' y='46' font-family='serif' font-size='40' text-anchor='middle' fill='%23E9B6CB'%3EG%3C/text%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var l = null;
+      try { l = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+      if (l !== "ru" && l !== "en") { try { l = localStorage.getItem("lang"); } catch (e) {} }
+      if (l !== "ru" && l !== "en") {
+        var n = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
+        l = /^(ru|kk|be|uk)/i.test(n) ? "ru" : "en";
+      }
+      document.documentElement.lang = l;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,700&family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=10">
 </head>
 <body>
+  <a class="skip" href="#work" data-i18n="skip">Skip to the work</a>
 
-<!-- ── HERO ── -->
-<section class="hero">
-  <p class="hero-tag">Video Editor · Content Creator · SMM</p>
-  <h1 class="hero-name">Гаухар<br><em>Асыржанова</em></h1>
-  <p class="hero-sub">Астана, Казахстан &nbsp;·&nbsp; +7 708 718 06 91 &nbsp;·&nbsp; gokass111@gmail.com</p>
-  <div class="hero-divider"></div>
-</section>
-
-<!-- ── ABOUT ── -->
-<section style="max-width:900px;margin:0 auto;padding:0 2rem;">
-  <div class="about">
-    <div>
-      <p class="about-label">О себе</p>
-      <p class="about-text">
-        Монтирую видео <em>7 лет</em> - от аниме-эдитов до международных проектов.<br><br>
-        Умею придумать идею, написать сценарий, снять и смонтировать - <em>полный цикл.</em><br><br>
-        Слежу за трендами, понимаю визуал и отношусь к каждой работе с полной серьёзностью.
-      </p>
-    </div>
-    <div class="stats">
-      <div class="stat">
-        <div class="stat-num">7+</div>
-        <div class="stat-label">лет в монтаже и эдитинге</div>
+  <!-- ================= HEADER ================= -->
+  <header class="nav" id="top">
+    <a class="nav__brand" href="#top" aria-label="Gaukhar Asyrzhanova">
+      <span class="nav__mono" aria-hidden="true">G</span>
+      <span class="nav__name" data-i18n="brand.name">Gaukhar Asyrzhanova</span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#work" data-i18n="nav.work">Work</a>
+      <a href="#why" data-i18n="nav.why">Why me</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="nav__right">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en">EN</button><button type="button" data-lang="ru">RU</button>
       </div>
-      <div class="stat">
-        <div class="stat-num">12K</div>
-        <div class="stat-label">лайков на Reels для подруги</div>
+      <a class="btn btn--chrome btn--sm" href="#contact" data-i18n="nav.cta">Let's talk</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero velvet" aria-labelledby="hero-title">
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="star" aria-hidden="true">✦</span><span data-i18n="hero.role">Video Editor &amp; Creative</span></p>
+        <h1 class="hero__title" id="hero-title" data-i18n="hero.title"><span>Your video.</span> <span class="chrome-text">My edit.</span></h1>
+        <p class="hero__sub" data-i18n="hero.sub">Video editing for stories worth watching.</p>
+        <p class="hero__text" data-i18n="hero.text">I turn raw footage into engaging visual stories through editing, sound, motion and storytelling.</p>
+        <div class="hero__cta">
+          <a class="btn btn--pink" href="#work"><span data-i18n="hero.cta1">Watch my work</span> <span aria-hidden="true">↓</span></a>
+          <a class="btn btn--ghost" href="#contact" data-i18n="hero.cta2">Let's work together</a>
+        </div>
+        <ul class="hero__formats" data-i18n="hero.formats">
+          <li>Vlogs</li><li>Reels &amp; TikTok</li><li>SMM content</li><li>Application videos</li><li>Short films</li>
+        </ul>
       </div>
-      <div class="stat">
-        <div class="stat-num">40/40</div>
-        <div class="stat-label">за университетские видеопроекты</div>
+
+      <div class="hero__art">
+        <button class="hframe hframe--main" type="button" data-play="paris" data-at="18" aria-label="Play Paris Girls Trip">
+          <img src="media/stills/paris-girls-trip-intro_19-5.jpg" alt="" width="1200" height="670">
+          <span class="hframe__tag">Paris Girls Trip</span>
+          <span class="playdot" aria-hidden="true"></span>
+        </button>
+        <button class="hframe hframe--v1" type="button" data-play="smm-competition" data-at="27" aria-label="Play First Competition">
+          <img src="media/covers/competition-stage.jpg" alt="" width="720" height="1280">
+          <span class="hframe__tag">SMM</span>
+        </button>
+        <button class="hframe hframe--v2" type="button" data-play="short-film" data-at="21" aria-label="Play Not Every Name">
+          <img src="media/stills/new-short-film_22-5.jpg" alt="" width="1200" height="677">
+          <span class="hframe__tag" data-i18n="hero.filmTag">Not Every Name</span>
+        </button>
+        <span class="gem gem--1" aria-hidden="true"></span><span class="gem gem--2" aria-hidden="true"></span><span class="gem gem--3" aria-hidden="true"></span>
       </div>
-      <div class="stat">
-        <div class="stat-num">72h</div>
-        <div class="stat-label">от идеи до готового видео для Nexus Forum</div>
+    </section>
+
+    <!-- ================= SELECTED WORK ================= -->
+    <section class="work milk" id="work" aria-labelledby="work-title">
+      <header class="sec-head">
+        <p class="blackletter sec-head__label" data-i18n="work.label">Selected Work</p>
+        <h2 class="sec-head__title" id="work-title" data-i18n="work.title">See what I create.</h2>
+        <p class="sec-head__note" data-i18n="work.note">Tap a cover to watch in full quality, or tap a moment to jump straight to that part of the edit.</p>
+      </header>
+
+      <div class="features" id="features"></div>
+
+      <h3 class="sub-head"><span class="blackletter" data-i18n="work.films">Films</span><small data-i18n="work.filmsNote">University team projects</small></h3>
+      <div class="films" id="films"></div>
+
+      <h3 class="sub-head"><span class="blackletter" data-i18n="work.reels">Reels</span><small data-i18n="work.reelsNote">Short-form edits</small></h3>
+      <div class="reels" id="reels"></div>
+      <noscript><p class="sec-head__note">Turn on JavaScript to see and play the projects.</p></noscript>
+    </section>
+
+    <!-- ================= CTA BAND ================= -->
+    <section class="band velvet" aria-label="Contact">
+      <p class="band__title" data-i18n="band.title">Liked what you saw? <em>Your footage could be next.</em></p>
+      <div class="band__cta">
+        <a class="btn btn--pink js-wa" href="https://wa.me/77087180691" target="_blank" rel="noopener" data-i18n="band.wa">Message me on WhatsApp</a>
+        <a class="btn btn--ghost" href="mailto:gokaas111@gmail.com" data-i18n="band.mail">Send an email</a>
+      </div>
+    </section>
+
+    <!-- ================= WHY ME ================= -->
+    <section class="why milk" id="why" aria-labelledby="why-title">
+      <header class="sec-head">
+        <p class="blackletter sec-head__label" data-i18n="why.label">Why work with me</p>
+        <h2 class="sec-head__title" id="why-title" data-i18n="why.title">From idea to final cut.</h2>
+      </header>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step__n" aria-hidden="true">I</span>
+          <h3 data-i18n="why.1.h">Idea &amp; script</h3>
+          <p data-i18n="why.1.p">Have only a rough idea? I help shape it into a hook, a structure and a script. That's how the Nexus application video and the university films started.</p>
+        </li>
+        <li class="step">
+          <span class="step__n" aria-hidden="true">II</span>
+          <h3 data-i18n="why.2.h">Shooting, when needed</h3>
+          <p data-i18n="why.2.p">Send me your footage, or let's film it. I shot my own application video and my travel reels myself.</p>
+        </li>
+        <li class="step">
+          <span class="step__n" aria-hidden="true">III</span>
+          <h3 data-i18n="why.3.h">Edit, sound &amp; motion</h3>
+          <p data-i18n="why.3.p">Rhythm, music, subtitles, titles, colour and effects in CapCut Pro and Alight Motion, from clean cuts to kinetic type.</p>
+        </li>
+        <li class="step">
+          <span class="step__n" aria-hidden="true">IV</span>
+          <h3 data-i18n="why.4.h">On time</h3>
+          <p data-i18n="why.4.p">Deadlines are part of the job: the Nexus video took 72 hours from the invitation email to the finished cut.</p>
+        </li>
+      </ol>
+
+      <div class="about">
+        <div class="about__seal" aria-hidden="true"><span>G</span></div>
+        <div class="about__text">
+          <h3 class="about__hi" data-i18n="about.hi">Hi, I'm Gaukhar.</h3>
+          <p data-i18n="about.p">An aspiring video editor from Astana, Kazakhstan. I've been editing for more than seven years: it started with anime edits, then came vlogs, Reels, university films, an application video for an international youth forum and content for a blogger I worked with as an SMM.</p>
+          <p class="about__tools"><span data-i18n="about.tools">Tools</span>: CapCut Pro · Alight Motion</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="contact velvet" id="contact" aria-labelledby="contact-title">
+      <p class="blackletter contact__label" data-i18n="ct.label">Contact</p>
+      <h2 class="contact__title" id="contact-title" data-i18n="ct.title">Have something in mind?</h2>
+      <p class="contact__sub" data-i18n="ct.sub">Tell me what you're working on. Let's make it happen.</p>
+
+      <div class="contact__actions">
+        <a class="ccard ccard--wa js-wa" href="https://wa.me/77087180691" target="_blank" rel="noopener">
+          <span class="ccard__k">WhatsApp</span>
+          <span class="ccard__v" data-i18n="ct.wa">Message me</span>
+          <span class="ccard__s">+7 708 718 0691</span>
+        </a>
+        <div class="ccard">
+          <span class="ccard__k" data-i18n="ct.email">Email</span>
+          <a class="ccard__v ccard__mail" href="mailto:gokaas111@gmail.com">gokaas111@gmail.com</a>
+          <button class="ccard__copy" type="button" data-copy="gokaas111@gmail.com" data-i18n="ct.copy">Copy</button>
+        </div>
+        <a class="ccard" href="tel:+77087180691">
+          <span class="ccard__k" data-i18n="ct.phone">Phone</span>
+          <span class="ccard__v">+7 708 718 0691</span>
+          <span class="ccard__s" data-i18n="ct.place">Astana, Kazakhstan</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span data-i18n="ft.copy">© 2026 Gaukhar Asyrzhanova</span>
+    <span class="blackletter foot__mark" aria-hidden="true">Gaukhar</span>
+    <a href="#top" data-i18n="ft.top">Back to top ↑</a>
+  </footer>
+
+  <a class="sticky-cta js-wa" href="https://wa.me/77087180691" target="_blank" rel="noopener">
+    <span data-i18n="sticky">Let's work together</span> <span aria-hidden="true">→</span>
+  </a>
+
+  <!-- ================= PLAYER ================= -->
+  <dialog class="player" id="player" aria-labelledby="player-title">
+    <div class="player__inner">
+      <button class="player__close" type="button" aria-label="Close video">✕</button>
+      <div class="player__stage" id="player-stage">
+        <div class="player__end" id="player-end" hidden>
+          <p class="blackletter player__fin">Fin.</p>
+          <p class="player__end-title" data-i18n="pl.endTitle">Like this edit? Let's make yours.</p>
+          <div class="player__end-cta">
+            <a class="btn btn--pink btn--sm js-wa" href="https://wa.me/77087180691" target="_blank" rel="noopener" data-i18n="pl.wa">Message me</a>
+            <button class="btn btn--ghost btn--sm" type="button" data-replay data-i18n="pl.replay">Watch again</button>
+            <button class="btn btn--ghost btn--sm" type="button" data-next data-i18n="pl.next">Next project →</button>
+          </div>
+        </div>
+      </div>
+      <div class="player__meta">
+        <p class="player__kicker" id="player-kicker"></p>
+        <h2 class="player__title" id="player-title"></h2>
+        <ul class="moments moments--player" id="player-moments"></ul>
+        <div class="player__cta">
+          <p data-i18n="pl.cta">Want an edit like this?</p>
+          <a class="btn btn--pink btn--sm js-wa" href="https://wa.me/77087180691" target="_blank" rel="noopener" data-i18n="pl.wa">Message me</a>
+          <button class="btn btn--ghost btn--sm" type="button" data-next data-i18n="pl.next">Next project →</button>
+        </div>
       </div>
     </div>
-  </div>
+  </dialog>
 
-  <div class="tools-row">
-    <span class="tool-chip">CapCut Pro</span>
-    <span class="tool-chip">Alight Motion</span>
-    <span class="tool-chip">Node Video</span>
-    <span class="tool-chip">Цветокоррекция</span>
-    <span class="tool-chip">Эдитинг</span>
-    <span class="tool-chip">Reels &amp; TikTok</span>
-    <span class="tool-chip">Сторис</span>
-    <span class="tool-chip">Сценарий</span>
-    <span class="tool-chip">Фотосъёмка</span>
-    <span class="tool-chip">Влоги</span>
-  </div>
-</section>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<div class="line-divider"></div>
-
-<!-- ── WORKS - FEATURED ── -->
-<div class="section-header">
-  <span class="section-num">01 - Проекты</span>
-  <h2 class="section-title">Избранные работы</h2>
-</div>
-
-<div class="works">
-
-  <!-- NEXUS FORUM -->
-  <div class="work-card" data-reveal>
-    <div style="display:flex;justify-content:center;"><div style="width:260px;aspect-ratio:9/16;border-radius:8px;overflow:hidden;background:#000;"><iframe src="https://drive.google.com/file/d/11CGLbBeI7CSdf5tsWvbJQM9Ky6tFc7Zb/preview" style="width:100%;height:100%;border:none;" allow="autoplay" allowfullscreen></iframe></div></div>
-    <div class="work-info">
-      <p class="work-num">Проект 01</p>
-      <h3 class="work-title">Nexus Policy Forum - видео-заявка</h3>
-      <p class="work-desc">
-        Международный молодёжный форум в Португалии. На этапе отбора организаторы просили рассказать о себе на видео. Большинство кандидатов сделали статичные монологи. Я изучила формат, придумала сценарий, сняла и смонтировала креативную самопрезентацию - и прошла в следующий тур.
-      </p>
-      <div class="work-tags">
-        <span class="tag">Сценарий</span>
-        <span class="tag">Съёмка</span>
-        <span class="tag">Монтаж</span>
-        <span class="tag">Самопрезентация</span>
-      </div>
-      <div class="work-result">
-        <strong>Результат:</strong> от получения письма до готового видео - 72 часа. Прошла в следующий тур отбора.
-      </div>
-      <a class="work-link" href="https://www.nexuspolicyinstitute.org/" target="_blank">
-        nexuspolicyinstitute.org ↗
-      </a>
-    </div>
-  </div>
-
-  <!-- PARIS VLOG INTRO -->
-  <div class="work-card reverse" data-reveal>
-    <div class="video-wrap">
-      <iframe src="https://drive.google.com/file/d/1qMOhXs8BYqq9Tc35GBe5H3rWvvZXaqls/preview" style="width:100%;height:100%;border:none;" allow="autoplay" allowfullscreen></iframe>
-    </div>
-    <div class="work-info">
-      <p class="work-num">Проект 02</p>
-      <h3 class="work-title">Интро для влога - Paris Girls Trip</h3>
-      <p class="work-desc">
-        Герлс-трип в Париж на 2-3 дня. Вместо обычной нарезки - интригующее интро, которое создаёт атмосферу и держит зрителя. Полное погружение в визуальный ряд, ритм и настроение поездки.
-      </p>
-      <div class="work-tags">
-        <span class="tag">Влог</span>
-        <span class="tag">Монтаж</span>
-        <span class="tag">Цветокоррекция</span>
-        <span class="tag">Атмосфера</span>
-      </div>
-      <div class="work-result">
-        <strong>Формат:</strong> интро-ролик. Alight Motion + CapCut Pro. Музыка, темп, цвет подобраны вручную.
-      </div>
-    </div>
-  </div>
-
-  <!-- UNI PROJECTS -->
-  <div class="work-card" data-reveal>
-    <div class="video-wrap">
-      <iframe src="https://drive.google.com/file/d/1XSPm6YSJzvmJgbLuuzBze9GpIb5e-0X1/preview" style="width:100%;height:100%;border:none;" allow="autoplay" allowfullscreen></iframe>
-    </div>
-    <div class="work-info">
-      <p class="work-num">Проект 03</p>
-      <h3 class="work-title">Университетские видеопроекты - полный цикл</h3>
-      <p class="work-desc">
-        Командные работы для midterm и final контроля. Выбрали тему, погрузились в эпоху - специально оделись, написали диалоги, сняли сцены в перерывах между парами. Монтаж усилил весь материал и создал полную картину. Полностью на английском языке.
-      </p>
-      <div class="work-tags">
-        <span class="tag">Командный проект</span>
-        <span class="tag">Сценарий</span>
-        <span class="tag">Актёрство</span>
-        <span class="tag">English</span>
-        <span class="tag">YouTube</span>
-      </div>
-      <div class="work-result">
-        <strong>Результат:</strong> оценка 40/40 за оба проекта.
-      </div>
-      <a class="work-link" href="https://youtu.be/p-saKtVL1yI" target="_blank">Смотреть на YouTube ↗</a>
-    </div>
-  </div>
-
-  <!-- SECOND YT PROJECT -->
-  <div class="work-card reverse" data-reveal>
-    <div class="video-wrap">
-      <iframe src="https://drive.google.com/file/d/1cMwMKfM-s_18dy-WuNNBrWH8o5uqb8m8/preview" style="width:100%;height:100%;border:none;" allow="autoplay" allowfullscreen></iframe>
-    </div>
-    <div class="work-info">
-      <p class="work-num">Проект 04</p>
-      <h3 class="work-title">Университетский проект - часть II</h3>
-      <p class="work-desc">
-        Продолжение серии учебных видеопроектов. Оперативная съёмка в дедлайнах, конкуренция с другими командами, полное погружение в тематику. Монтаж, цветокоррекция, субтитры - всё сделано вручную.
-      </p>
-      <div class="work-tags">
-        <span class="tag">Монтаж</span>
-        <span class="tag">Дедлайн</span>
-        <span class="tag">YouTube</span>
-        <span class="tag">English</span>
-      </div>
-      <div class="work-result">
-        <strong>Результат:</strong> 40/40. Командная работа, полное погружение в процесс.
-      </div>
-      <a class="work-link" href="https://youtu.be/Fgf6OZORs3o" target="_blank">Смотреть на YouTube ↗</a>
-    </div>
-  </div>
-
-</div>
-
-<div class="line-divider"></div>
-
-<!-- ── SHORT CONTENT ── -->
-<div class="section-header">
-  <span class="section-num">02 - Контент</span>
-  <h2 class="section-title">Reels & Тренды</h2>
-</div>
-
-<div class="shorts-grid">
-
-  <div class="short-card" data-reveal>
-    <div class="short-video-wrap">
-      <iframe src="https://drive.google.com/file/d/17qOPMyTyZI67TGZ912Dz59pO3V84NWXK/preview" style="position:absolute;inset:0;width:100%;height:100%;border:none;" allow="autoplay" allowfullscreen></iframe>
-    </div>
-    <div class="short-info">
-      <p class="short-title">Reels для подруги</p>
-      <p class="short-desc">Тренд-ролик для аккаунта подруги. Залетел в рекомендации - <strong style="color:var(--rose)">~12 000 лайков.</strong></p>
-    </div>
-  </div>
-
-  <div class="short-card" data-reveal style="transition-delay:0.1s">
-    <div class="short-video-wrap">
-      <iframe src="https://drive.google.com/file/d/1O5rgLy153RudrAmzEQ6btA6_XWLiX5JA/preview" style="position:absolute;inset:0;width:100%;height:100%;border:none;" allow="autoplay" allowfullscreen></iframe>
-    </div>
-    <div class="short-info">
-      <p class="short-title">Мой тренд-ролик</p>
-      <p class="short-desc">Личный контент - съёмка и монтаж под актуальный тренд.</p>
-    </div>
-  </div>
-
-  <div class="short-card" data-reveal style="transition-delay:0.2s">
-    <div class="short-video-wrap">
-      <iframe src="https://drive.google.com/file/d/1BCUvJy59ItL38gULio1Uw4Mdxq2CWUXH/preview" style="position:absolute;inset:0;width:100%;height:100%;border:none;" allow="autoplay" allowfullscreen></iframe>
-    </div>
-    <div class="short-info">
-      <p class="short-title">Эдит / личный контент</p>
-      <p class="short-desc">Динамичный монтаж с цветокоррекцией и графикой в Alight Motion.</p>
-    </div>
-  </div>
-
-</div>
-
-<div class="line-divider"></div>
-
-<!-- ── CONTACT ── -->
-<section class="contact">
-  <p class="contact-label">Связаться</p>
-  <h2 class="contact-title">Готова к<br><em>сотрудничеству</em></h2>
-  <div class="contact-links">
-    <a class="contact-link" href="tel:+77087180691">+7 708 718 06 91</a>
-    <a class="contact-link" href="mailto:gokass111@gmail.com">gokass111@gmail.com</a>
-    <a class="contact-link" href="https://wa.me/77087180691" target="_blank">WhatsApp</a>
-  </div>
-</section>
-
-<script>
-  // ── Play video on overlay click ──
-  function playVid(overlay) {
-    const video = overlay.previousElementSibling;
-    if (video && video.tagName === 'VIDEO') {
-      video.controls = true;
-      video.play();
-      overlay.style.display = 'none';
-    }
-  }
-
-  // ── Scroll reveal ──
-  const reveals = document.querySelectorAll('[data-reveal]');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
-        observer.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.1 });
-
-  reveals.forEach(el => observer.observe(el));
-</script>
-
+  <script src="assets/js/projects.js?v=10"></script>
+  <script src="assets/js/i18n.js?v=10"></script>
+  <script src="assets/js/main.js?v=10"></script>
 </body>
 </html>
